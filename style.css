@@ -1,0 +1,21 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: #F2F2F2; font: 18px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(90% 60% at 60% 110%, #5a1a35 0%, transparent 70%) fixed, radial-gradient(60% 80% at 0% 30%, #3a2350 0%, transparent 70%) fixed, #1E1424; }
+header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding-top: 28px; padding-bottom: 28px; }
+.logo { display: flex; align-items: center; gap: 12px; margin-right: auto; color: inherit; font-size: 21px; font-weight: 600; text-decoration: none; }
+.logo img { width: 60px; height: 45px; border-radius: 8px; }
+nav { display: flex; gap: 22px; }
+h1 { margin: 20px 0 6px; font-size: clamp(32px, 6vw, 46px); font-weight: 300; line-height: 1.15; }
+h1 + .quiet { margin-bottom: 28px; }
+h2 { margin: 40px 0 8px; font-size: 22px; font-weight: 600; }
+p, ul { margin: 0 0 16px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+a { color: #B9ACF0; text-underline-offset: 3px; }
+a:hover { color: #EB9A5A; }
+a:focus-visible { outline: 3px solid #EB9A5A; outline-offset: 4px; border-radius: 4px; }
+.quiet, footer { color: #BDB3C6; }
+.screen { display: block; width: 100%; height: auto; margin: 28px 0; border-radius: 14px; }
+footer { padding-top: 40px; padding-bottom: 48px; font-size: 15px; }

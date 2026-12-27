@@ -23,5 +23,11 @@ figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
 figcaption { margin-top: 8px; color: #BDB3C6; font-size: 15px; }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px; margin: 24px 0; }
 .shots figure { margin: 0; }
-code { padding: 1px 6px; border-radius: 5px; background: #ffffff1a; font-size: 0.9em; }
+nav a[aria-current] { color: #F2F2F2; text-decoration-color: #EB9A5A; text-decoration-thickness: 2px; }
+ol { margin: 0 0 16px; padding-left: 24px; }
+.wide { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid #ffffff24; text-align: left; vertical-align: top; }
+th { color: #BDB3C6; font-size: 15px; font-weight: 600; }
+code { overflow-wrap: anywhere; padding: 1px 6px; border-radius: 5px; background: #ffffff1a; font-size: 0.9em; }
 footer { padding-top: 40px; padding-bottom: 48px; font-size: 15px; }

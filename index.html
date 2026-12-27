@@ -37,7 +37,7 @@
 <h3>Servers that check the token on video</h3>
 <p>Jellyfin doesn't check for a token on everything. As of version 12.4, it sends video, audio and subtitles to anyone who knows an item's ID. Some people close that gap with a reverse proxy that turns away requests without a token, and an app that doesn't send one can't play anything there.</p>
 <p>JellyLounge sends your token in the <code>Authorization</code> header with its API requests and with video, audio and subtitles. On a server that doesn't check, it makes no difference.</p>
-<p>Posters, backdrops and profile pictures are the exception. The app asks for those without a token, so if your proxy checks them too, they'll be blank.</p>
+<p>Posters, backdrops and profile pictures are the exception. Jellyfin gives those to anyone who asks, so most servers don't need a token for them. Pictures also work differently on a Roku: an app gives the token to a part of the screen, and the Roku then sends it with every picture there, even one from another website. That's why JellyLounge asks for pictures without a token. If your proxy checks those too, they'll be blank.</p>
 <h3>Where the token goes</h3>
 <ul>
 <li>The app only adds it to requests for the server you signed in to. The scheme, host and port all have to match.</li>

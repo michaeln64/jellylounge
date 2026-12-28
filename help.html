@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help – JellyLounge</title>
-<meta name="description" content="How to find your settings in JellyLounge for Roku, set up child lock, and fix a forgotten PIN or missing sound.">
+<meta name="description" content="How to find your settings in JellyLounge for Roku, set up child lock, and fix a forgotten PIN, missing sound or titles that say &quot;Text not supported&quot;.">
 <link rel="icon" href="tile.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,9 +18,15 @@
 <h2>Finding search and your account</h2>
 <p>Press the star button on your home screen to search, then press it again for your account and settings.</p>
 <div class="shots">
-<figure><a href="home.jpg"><img src="home.jpg" width="1280" height="720" loading="lazy" alt="The home screen, with the word Search and a star at the top right"></a><figcaption>The star on the home screen opens search</figcaption></figure>
+<figure><a href="home.jpg"><img src="home.jpg" width="1280" height="720" loading="lazy" alt="The home screen, with the word Search and a star at the top right, and Switch user under it"></a><figcaption>The star on the home screen opens search</figcaption></figure>
 <figure><a href="search.jpg"><img src="search.jpg" width="1280" height="720" loading="lazy" alt="The search page, with the word Account and a star at the top right"></a><figcaption>The star in search opens your account</figcaption></figure>
 </div>
+<h2>Switching users</h2>
+<p>Press instant replay on your home screen, the button with the arrow going round, to go to "Who's watching?". If your remote doesn't have one, press the star button in your account and settings. You can have up to five people on one Roku.</p>
+<figure><a href="help-switch-user.jpg"><img src="help-switch-user.jpg" width="1280" height="720" loading="lazy" alt="The top right of the home screen, with Switch user and the instant replay arrow under Search"></a><figcaption>Switch user, on the home screen</figcaption></figure>
+<h2>Editing a profile</h2>
+<p>On "Who's watching?", go to the profile and press instant replay. If it has a PIN, the app asks for that first, then opens the profile's account and settings. Press the star button when you're done, to continue to the profile.</p>
+<figure><a href="help-edit-profile.jpg"><img src="help-edit-profile.jpg" width="1280" height="720" loading="lazy" alt="The top right of Who's watching, with Edit profile and the instant replay arrow under Add User"></a><figcaption>Edit profile, on "Who's watching?"</figcaption></figure>
 <h2>Choosing what's on your home screen</h2>
 <p>It starts with your libraries, your collections and some networks. To pick the ones you want to see, go to your account and settings, and look under Home screen.</p>
 <figure><a href="help-home-rows.jpg"><img src="help-home-rows.jpg" width="1280" height="720" loading="lazy" alt="The Home rows page, with a switch for each of six rows"></a><figcaption>Home rows, where each row has a switch</figcaption></figure>
@@ -39,6 +45,12 @@
 <h2>If there's no sound, or you can't hear the voices</h2>
 <p>Turn on Legacy audio in your account and settings, under Playback. I had to do that for my TV. It isn't there if your TV says it can't play Dolby, because the app asks for stereo then anyway.</p>
 <figure><a href="help-legacy-audio.jpg"><img src="help-legacy-audio.jpg" width="1280" height="720" loading="lazy" alt="The Legacy audio line under Playback, switched on"></a><figcaption>Legacy audio, under Playback</figcaption></figure>
+<h2>If titles say "Text not supported"</h2>
+<p>A Roku doesn't come with letters for Japanese, Chinese, Korean, Arabic, Hebrew, Thai, Hindi and some other languages. They'd be empty boxes, so the app leaves them out, and says "Text not supported" when there's too little left to read. An episode has its number instead, and Vietnamese goes without its tone marks. Everything still plays as normal.</p>
+<p>If a lot of your titles are like this, the app shows you a message once, called "Some titles can't be shown". To fix it, open the Jellyfin dashboard and set each library's preferred download language to English, then refresh its metadata with Replace all metadata. That also replaces anything you changed by hand. If somebody else looks after the server, ask them. I'm working on a server plugin to help with this.</p>
+<figure><a href="help-letters.jpg"><img src="help-letters.jpg" width="1280" height="720" loading="lazy" alt="A message on the home screen called Some titles can't be shown, which says why and what to do"></a><figcaption>The message about titles</figcaption></figure>
+<h2>If a subtitle language is missing</h2>
+<p>Roku shows subtitles in its own letters, which don't cover those languages either, and lack some Vietnamese ones. The app leaves those subtitles off the list, as you'd only see empty boxes. Subtitles that are made of pictures still work.</p>
 <h2>Anything else</h2>
 <p><a href="https://github.com/michaeln64/jellylounge/issues">Send me an issue on GitHub</a>. Anybody can read it, so leave out passwords, codes and your server's address.</p>
 <p class="quiet">The foot of the <a href="index.html#help">home page</a> says which films are in the screenshots, and their licences.</p>

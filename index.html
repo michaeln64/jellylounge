@@ -1,79 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JellyLounge for Roku</title>
-<meta name="description" content="A Roku app for your own Jellyfin server, with QR code and single sign-on, profiles and child lock.">
-<link rel="icon" href="tile.svg">
-<link rel="stylesheet" href="style.css">
+<title>JellyLounge has moved</title>
+<link rel="canonical" href="https://jellylounge.gitlab.io/">
+<meta http-equiv="refresh" content="0; url=https://jellylounge.gitlab.io/">
 </head>
 <body>
-<header>
-<a class="logo" href="index.html"><img src="tile.svg" alt="">JellyLounge</a>
-<nav><a href="index.html" aria-current="page">Home</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="help.html">Help</a></nav>
-</header>
-<main>
-<h1>JellyLounge for Roku</h1>
-<p>JellyLounge plays the movies and shows on your own <a href="https://jellyfin.org">Jellyfin</a> server.</p>
-<figure><a href="home.jpg"><img src="home.jpg" width="1280" height="720" alt="The home screen, with a big picture of the show Caminandes and a row of things to watch next"></a><figcaption>The home screen</figcaption></figure>
-
-<h2>What you need</h2>
-<ul>
-<li>A Roku with Roku OS 15.1 or newer.</li>
-<li>Your own Jellyfin server, version 10.11 or newer, or an account on somebody else's. JellyLounge doesn't come with any movies or shows.</li>
-</ul>
-
-<h2 id="signing-in">Signing in</h2>
-<p>Type your server's address, and the app shows a QR code and a six-digit code. Scan the QR code with your phone, or type the six digits into Quick Connect in Jellyfin on a phone or computer. The TV signs in once you've approved it.</p>
-<figure><a href="sign-in.jpg"><img src="sign-in.jpg" width="1280" height="720" loading="lazy" alt="The sign-in page, with the code 123 456 on the left and a QR code on the right"></a><figcaption>Signing in</figcaption></figure>
-<h3 id="sso">Single sign-on (SSO)</h3>
-<p>The QR code opens your own server's website, so you sign in there the way you always do. If your server uses single sign-on through an OIDC provider, that's what your phone asks for. JellyLounge never sees that password, and you don't have to set anything up for it, as long as Quick Connect is switched on.</p>
-<h3>Name and password</h3>
-<p>You can also sign in on the TV with your Jellyfin name and password, and you'll need to if Quick Connect is switched off. The password is used to get your token and is never saved.</p>
-
-<h2 id="security">Security</h2>
-<p>Jellyfin sends video, audio and subtitles to anyone who knows an item's ID, without checking for an access token. Some people close that gap with a reverse proxy. JellyLounge sends your token with all three, so it works there too, and it only sends it to your own server.</p>
-<p>The <a href="security.html">security page</a> says what Jellyfin doesn't check, what the app does about it, and how you can close the gap on your own server.</p>
-
-<h2>Profiles</h2>
-<p>Up to five people can sign in on one Roku, on the same server or different ones.</p>
-<figure><a href="people.jpg"><img src="people.jpg" width="1280" height="720" loading="lazy" alt="Who's watching, with four people: Alex, Sam, Kids and Grandma"></a><figcaption>Who&#8217;s watching</figcaption></figure>
-<p>A PIN is a combination of six presses of the arrows on the remote, and the TV only shows dots. I went with arrows because, well, erh, I found number pads annoying to hide if someone's watching your screen. The app saves a scrambled copy of the PIN.</p>
-<p>Child lock shows only titles that are rated for everyone and are also in a children's or family genre. It works in this app on this Roku, so use the parental controls in Jellyfin's dashboard if you want to cover other apps as well.</p>
-
-<h2>Two addresses for one server</h2>
-<p>If your server has one address at home and another for when you're away, save both. The app tries the one on your home network first, and uses the other if it doesn't answer.</p>
-<figure><a href="addresses.jpg"><img src="addresses.jpg" width="1280" height="720" loading="lazy" alt="The server addresses page, with one address on the home network and one on the internet"></a><figcaption>Server addresses</figcaption></figure>
-
-<h2>Watching</h2>
-<ul>
-<li>Pick up where you left off, and go straight to the next episode.</li>
-<li>Skip intros and recaps when your server or the file says where they are.</li>
-<li>Choose your audio and subtitle languages.</li>
-<li>Search by typing or with your voice.</li>
-<li>Browse collections and networks, and choose the rows on your home screen.</li>
-</ul>
-<p>If the Roku can't play a file as it is, your server converts it. I found my Roku can't play these directly:</p>
-<ul>
-<li>10-bit H.264, MPEG-2 and older MPEG-4 (DivX and Xvid) video, and AVI files</li>
-<li>DTS, TrueHD and 5.1 AAC sound</li>
-<li>picture subtitles, such as PGS from Blu-rays, which have to be drawn into the video</li>
-</ul>
-<p>So just be sure your server has headroom, but I guess if you're reading this you'd probably be well informed about that 😛</p>
-<div class="shots">
-<figure><a href="show.jpg"><img src="show.jpg" width="1280" height="720" loading="lazy" alt="The page of the show Jelly Season, with its seasons and episodes"></a><figcaption>A show</figcaption></figure>
-<figure><a href="episodes.jpg"><img src="episodes.jpg" width="1280" height="720" loading="lazy" alt="Four episodes with their descriptions, and similar shows under them"></a><figcaption>Episodes, and more like this</figcaption></figure>
-<figure><a href="film.jpg"><img src="film.jpg" width="1280" height="720" loading="lazy" alt="The page of the film Nosferatu, with its cast"></a><figcaption>A film</figcaption></figure>
-<figure><a href="collection.jpg"><img src="collection.jpg" width="1280" height="720" loading="lazy" alt="A collection called Open Movies, with posters six to a row"></a><figcaption>A collection</figcaption></figure>
-<figure><a href="search.jpg"><img src="search.jpg" width="1280" height="720" loading="lazy" alt="The search page, with a keyboard on the left and results on the right"></a><figcaption>Search</figcaption></figure>
-<figure><a href="account.jpg"><img src="account.jpg" width="1280" height="720" loading="lazy" alt="Account and settings, with lines for the PIN, child lock, audio and subtitles"></a><figcaption>Account and settings</figcaption></figure>
-</div>
-
-<h2 id="help">Help</h2>
-<p>The <a href="help.html">help page</a> says where to find your settings, how to skip intros and mark things as watched, and what to do about a forgotten PIN or missing sound. For anything else, <a href="https://github.com/michaeln64/jellylounge/issues">send me an issue on GitHub</a>.</p>
-<p class="quiet">The screenshots show public domain art, and these films by the Blender Foundation and Blender Studio, under <a href="https://creativecommons.org/licenses/">Creative Commons Attribution</a> licences: <em>Elephants Dream</em>, <em>Big Buck Bunny</em>, <em>Sintel</em>, <em>Tears of Steel</em>, <em>Caminandes</em>, <em>Cosmos Laundromat</em>, <em>Spring</em>, <em>Coffee Run</em>, <em>Sprite Fright</em> and <em>Charge</em>.</p>
-</main>
-<footer>JellyLounge is an independent app by <a href="https://github.com/michaeln64">michaeln64</a>. It isn't made or endorsed by the Jellyfin project or by Roku.</footer>
+<p>This page has moved to <a href="https://jellylounge.gitlab.io/">jellylounge.gitlab.io/</a>.</p>
 </body>
 </html>

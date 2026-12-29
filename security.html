@@ -1,68 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security – JellyLounge</title>
-<meta name="description" content="What Jellyfin doesn't check a token for, what JellyLounge does about it, and how to close the gap on your server.">
-<link rel="icon" href="tile.svg">
-<link rel="stylesheet" href="style.css">
+<title>JellyLounge has moved</title>
+<link rel="canonical" href="https://jellylounge.gitlab.io/security.html">
+<meta http-equiv="refresh" content="0; url=https://jellylounge.gitlab.io/security.html">
 </head>
 <body>
-<header>
-<a class="logo" href="index.html"><img src="tile.svg" alt="">JellyLounge</a>
-<nav><a href="index.html">Home</a><a href="security.html" aria-current="page">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="help.html">Help</a></nav>
-</header>
-<main>
-
-<h1>Security</h1>
-<p>When you sign in to Jellyfin, it gives your app an access token. That token is how the server knows it's you, and it keeps working until you sign out or somebody removes the device in Jellyfin's dashboard. The trouble is that Jellyfin doesn't check for one on everything.</p>
-
-<h2>What Jellyfin doesn't check</h2>
-<p>I asked a Jellyfin 12.4 server for each of these on 27 December 2026, once with no token and once with a made-up one. The answer was the same both times.</p>
-<div class="wide"><table>
-<thead><tr><th>What I asked for</th><th>What Jellyfin did</th><th>Jellyfin's report</th></tr></thead>
-<tbody>
-<tr><td>The original video</td><td>Sent it</td><td><a href="https://github.com/jellyfin/jellyfin/issues/13984">#13984</a></td></tr>
-<tr><td>Audio</td><td>Sent it</td><td><a href="https://github.com/jellyfin/jellyfin/issues/13986">#13986</a></td></tr>
-<tr><td>Subtitles</td><td>Sent them</td><td><a href="https://github.com/jellyfin/jellyfin/issues/13985">#13985</a></td></tr>
-<tr><td>Posters</td><td>Sent them</td><td><a href="https://github.com/jellyfin/jellyfin/issues/13988">#13988</a></td></tr>
-<tr><td>The playlist of a converted video</td><td>Refused</td><td></td></tr>
-<tr><td>A title's details, or its download</td><td>Refused</td><td></td></tr>
-</tbody>
-</table></div>
-<p>Whoever's asking does need the item's ID. But Jellyfin makes the ID from the file's path and name, so with a common folder layout it can be worked out.</p>
-<p>None of this is a secret. There's <a href="https://github.com/jellyfin/jellyfin/issues/5415">a public list</a> on Jellyfin's GitHub, which says that some of it needs breaking changes to fix. If your server is only on your home network, only people on that network can ask. If it's on the internet, anybody can.</p>
-<p>The same list has another one: Jellyfin sometimes puts the token in the web address. Reverse proxies usually write addresses to a log, so the token can end up in there too.</p>
-
-<h2>What JellyLounge does about it</h2>
-<p>The app can't close those gaps, because they're on the server. What it can do is work with a server where you've closed them yourself.</p>
-<ul>
-<li>It sends your token in the <code>Authorization</code> header with its API requests and with video, audio and subtitles, even though Jellyfin doesn't ask for it on all of them. If something in front of your server checks, JellyLounge gets through.</li>
-<li>It only adds the token to requests for the server you signed in to. The scheme, host and port all have to match.</li>
-<li>It keeps the token out of the video addresses it asks for. When Jellyfin converts a video, it can still write the token into the subtitle and thumbnail addresses it sends back.</li>
-<li>If you've saved two addresses, it checks that the server's ID is the right one before it sends the token.</li>
-<li>It keeps the token in the Roku's own encrypted storage. When you remove somebody from the Roku, it also cancels their sign-in on the server.</li>
-</ul>
-<h3>Pictures</h3>
-<p>Posters, backdrops and profile pictures are the exception. Jellyfin gives those to anyone who asks, so most servers don't need a token for them. Pictures also work differently on a Roku: an app gives the token to a part of the screen, and the Roku then sends it with every picture there, even one from another website. That's why JellyLounge asks for pictures without a token. If your proxy checks those too, they'll be blank.</p>
-<h3>Encrypted connections</h3>
-<p>With https, the Roku has to trust your server's certificate. The app refuses one it doesn't trust, which includes self-signed ones, and there's no way to skip that.</p>
-<p>With http, the app still works, and says on the sign-in page that the connection isn't encrypted. If the address isn't on your home network, it asks you first.</p>
-
-<h2 id="your-server">How you can close the gap on your server</h2>
-<p>You need a <a href="https://jellyfin.org/docs/general/post-install/networking/reverse-proxy/">reverse proxy</a> in front of Jellyfin, and it has to be the only way in from the internet. Then get it to check the token before it lets anything through. I do this with a small nginx container in front of my own server, and JellyLounge plays through it.</p>
-<p>I'll post a more detailed explanation on my blog, for those folks who are less technical and need a more in-depth breakdown.</p>
-<ol>
-<li>Pick the addresses to check: everything that starts with <code>/Videos/</code> or <code>/Audio/</code>, in capital or small letters. Subtitles are under <code>/Videos/</code> too. Jellyfin 10.11 also answers with <code>/emby</code> or <code>/mediabrowser</code> in front, such as <code>/emby/Videos/</code>, so check those as well. 12.4 doesn't.</li>
-<li>For each request there, have the proxy ask Jellyfin for <code>/Users/Me</code> with the same token. Jellyfin answers 200 if the token is real and 401 if it isn't. The feature is called <a href="https://nginx.org/en/docs/http/ngx_http_auth_request_module.html">auth_request</a> in nginx, <a href="https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/forwardauth/">ForwardAuth</a> in Traefik and <a href="https://caddyserver.com/docs/caddyfile/directives/forward_auth">forward_auth</a> in Caddy.</li>
-<li>Look for the token in the <code>Authorization</code> header first, and then in the address as <code>ApiKey</code> or <code>api_key</code>. Web browsers and Chromecast put it there for video.</li>
-<li>Remember a yes for a short time, so a video doesn't make Jellyfin answer the same question every few seconds. Mine remembers it for 60 seconds.</li>
-<li>Leave the token out of your proxy's log.</li>
-</ol>
-<p>To see if it works, open <code>https://your-server/Videos/ITEM-ID/stream?static=true</code> in a private window, with the ID of one of your own films. You should get a 401 and no video. Then play something in each app you use, because one that doesn't send the token won't play any more.</p>
-<p>If you've found something wrong with how JellyLounge handles any of this, <a href="https://github.com/michaeln64/jellylounge/issues">tell me on GitHub</a>. The <a href="privacy.html">privacy policy</a> says what the app saves and sends.</p>
-</main>
-<footer>JellyLounge is an independent app by <a href="https://github.com/michaeln64">michaeln64</a>. It isn't made or endorsed by the Jellyfin project or by Roku.</footer>
+<p>This page has moved to <a href="https://jellylounge.gitlab.io/security.html">jellylounge.gitlab.io/security.html</a>.</p>
 </body>
 </html>

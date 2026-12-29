@@ -1,6 +1,9 @@
+@font-face { font-family: Figtree; font-weight: 300; font-display: swap; src: url("fonts/Figtree-Light.ttf") format("truetype"); }
+@font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url("fonts/Figtree-Regular.ttf") format("truetype"); }
+@font-face { font-family: Figtree; font-weight: 600; font-display: swap; src: url("fonts/Figtree-SemiBold.ttf") format("truetype"); }
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; color: #F2F2F2; font: 18px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+body { margin: 0; min-height: 100vh; color: #F2F2F2; font: 18px/1.65 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
   background: radial-gradient(90% 60% at 60% 110%, #5a1a35 0%, transparent 70%) fixed, radial-gradient(60% 80% at 0% 30%, #3a2350 0%, transparent 70%) fixed, #1E1424; }
 header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 header { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding-top: 28px; padding-bottom: 28px; }
@@ -23,7 +26,9 @@ figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
 figcaption { margin-top: 8px; color: #BDB3C6; font-size: 15px; }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px; margin: 24px 0; }
 .shots figure { margin: 0; }
-nav a[aria-current] { color: #F2F2F2; text-decoration-color: #EB9A5A; text-decoration-thickness: 2px; }
+nav a { color: #fff; text-decoration: none; }
+nav a:hover { color: #EB9A5A; }
+nav a[aria-current] { font-weight: 600; }
 ol { margin: 0 0 16px; padding-left: 24px; }
 .wide { overflow-x: auto; margin: 20px 0; }
 table { width: 100%; border-collapse: collapse; }
@@ -31,3 +36,4 @@ th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid #ffffff24; text-ali
 th { color: #BDB3C6; font-size: 15px; font-weight: 600; }
 code { overflow-wrap: anywhere; padding: 1px 6px; border-radius: 5px; background: #ffffff1a; font-size: 0.9em; }
 footer { padding-top: 40px; padding-bottom: 48px; font-size: 15px; }
+@media (max-width: 480px) { nav { gap: 6px 16px; font-size: 16px; } }
